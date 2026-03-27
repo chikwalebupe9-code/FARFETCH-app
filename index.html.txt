@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orders</title>
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    margin: 0;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    padding: 15px;
+}
+
+.order-card {
+    background: #fff;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.order-info {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.plus {
+    font-size: 22px;
+    transition: 0.3s;
+}
+
+.order-card.active .plus {
+    transform: rotate(45deg);
+}
+
+.details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+}
+
+.order-card.active .details {
+    max-height: 500px;
+    margin-top: 10px;
+}
+
+.product {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.product img {
+    width: 90px;
+    height: 90px;
+    border-radius: 6px;
+}
+
+.price {
+    font-weight: bold;
+}
+
+.note {
+    font-size: 13px;
+    color: #777;
+}
+
+.link {
+    text-decoration: underline;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="order-card" onclick="toggleOrder(this)">
+    <div class="order-header">
+        <div class="order-info">
+            <div><strong>Order date</strong><br>26-11-2025</div>
+            <div><strong>Order number</strong><br>4UVUSG</div>
+        </div>
+        <div class="plus">+</div>
+    </div>
+
+    <div class="details">
+        <div class="product">
+            <img src="https://images.stockx.com/images/Air-Jordan-4-Retro-Black-Cat-2020.jpg">
+            <div>
+                <strong>Jordan 4 Black Cat</strong><br>
+                Size 42 EU<br>
+                <div class="price">$931</div>
+            </div>
+        </div>
+
+        <div class="product">
+            <img src="https://images.stockx.com/images/Nike-Air-Force-1-Low-White-07.jpg">
+            <div>
+                <strong>Nike Air Force 1</strong><br>
+                Size 42 EU<br>
+                <div class="price">$120</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<script>
+function toggleOrder(el){
+    el.classList.toggle("active");
+}
+
+// Register service worker
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+}
+</script>
+
+</body>
+</html>
